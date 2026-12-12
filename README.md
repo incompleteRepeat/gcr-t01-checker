@@ -33,9 +33,9 @@ Requires Python 3. No other packages.
 Example:
 
     $ python checker.py examples/sample.txt
-    examples/sample.txt:2  [T01-1] "could": not an ICD 203 term. Use an ICD 203 term with (NN%).
-    examples/sample.txt:2  [T01-2] "likely": no (NN%) after it.
-    ...
+    examples/sample.txt:1  [T01-1] "could": not an ICD 203 term. Use an ICD 203 term with (NN%).
+    examples/sample.txt:1  [T01-1] "probably": not an ICD 203 term. Use likely (55-80%).
+    2 findings.
 
 It exits with 0 when clean and 1 when anything is flagged. Line numbers point to the start of the paragraph.
 
@@ -49,6 +49,7 @@ It exits with 0 when clean and 1 when anything is flagged. Line numbers point to
 
 - Naive sentence split: "U.N. Security Council" reads as two sentences.
 - "may" and "could" are flagged in every use, including "could not."
+- A quote that runs across sentences isn't skipped, since quotes are matched one sentence at a time.
 
 ## Tests
 
