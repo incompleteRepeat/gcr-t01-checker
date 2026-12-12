@@ -1,6 +1,6 @@
 # GCR-T01: estimative language checker
 
-A small command-line linter for analytic drafts. It flags likelihood language that doesn't follow ICD 203, before a product ships.
+Command-line linter. Flags likelihood language that doesn't follow ICD 203.
 
 ## Checks
 
@@ -20,9 +20,9 @@ The ICD 203 bands it uses:
 | roughly even chance | 45-55% |
 | likely | 55-80% |
 | very likely | 80-95% |
-| almost certain(ly) | 95-99% |
+| almost certain | 95-99% |
 
-Band edges count as inside the band. Confidence (low, moderate or high) can sit in the parentheses, as in "likely (70%, moderate)", or in the same sentence, as in "with high confidence".
+Confidence (low, moderate or high) can sit in the parentheses, as in "likely (70%, moderate)", or in the same sentence, as in "with high confidence".
 
 ## Usage
 
@@ -47,9 +47,8 @@ It exits with 0 when clean and 1 when anything is flagged. Line numbers point to
 
 ## Limits (v0.1)
 
-- Sentence splitting is naive: "U.S. Government" splits into two sentences.
+- Naive sentence split: "U.N. Security Council" reads as two sentences.
 - "may" and "could" are flagged in every use, including "could not."
-- It checks wording, not judgment. A flag is a question for the writer, not a verdict.
 
 ## Tests
 
