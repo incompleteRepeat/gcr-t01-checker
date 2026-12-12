@@ -1,4 +1,4 @@
-# checker.py flags estimative language that breaks ICD 203 / house rules.
+# checker.py flags estimative language that breaks ICD 203 + house rules
 # usage: python checker.py DRAFT.md
 
 import re
@@ -6,7 +6,6 @@ import sys
 
 from terms import BANDS, CONFIDENCE, HEDGES
 
-# Longest first so "almost certainly" isn't cut to "almost certain".
 TERMS_LONGEST_FIRST = sorted(BANDS, key=len, reverse=True)
 TERM_PATTERN = re.compile(r"\b(" + "|".join(TERMS_LONGEST_FIRST) + r")\b")
 
